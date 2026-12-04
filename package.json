@@ -5,10 +5,7 @@
  "scripts": {
   "dev": "next dev",
   "build": "next build",
-  "start": "next start",
-  "cf:build": "opennextjs-cloudflare build",
-  "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-  "deploy": "opennextjs-cloudflare deploy"
+  "start": "next start"
 },
   "dependencies": {
     "firebase": "^11.10.0",
