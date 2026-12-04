@@ -1,9 +1,28 @@
+# services:
+#   web:
+#     build:
+#       context: .
+#       dockerfile: Dockerfile
+#     container_name: firebase-phone-otp
+#     ports:
+#       - "3000:3000"
+#     restart: unless-stopped
+
+
 services:
   web:
-    build:
+    build: 
       context: .
       dockerfile: Dockerfile
     container_name: firebase-phone-otp
     ports:
       - "3000:3000"
     restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflare-tunnel
+    command: tunnel --no-autoupdate --url http://web:3000
+    restart: unless-stopped
+    depends_on:
+      - web
